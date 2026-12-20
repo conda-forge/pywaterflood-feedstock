@@ -1,5 +1,5 @@
 {% set name = "pywaterflood" %}
-{% set version = "0.3.4" %}
+{% set version = "0.4.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,13 +7,13 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/pywaterflood-{{ version }}.tar.gz
-  sha256: e8a86bc32ec58b4ae162627c781a83a3ed5088d688fbb540b74702eae9ce46d6
+  sha256: dad5cb2cced6dc3f14542fb43b59f6625215bdbc22d078fa95f93e78c639983f
 
 build:
   script:
     - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
     - {{ PYTHON }} -m pip install . -vv
-  number: 2
+  number: 0
   skip: true  # [py<37]
   skip: true  # [win and python_impl=="pypy"]
 
